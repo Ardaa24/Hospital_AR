@@ -12,7 +12,7 @@
  * activate aşamasında eski sürüme ait tüm önbellekler silinir.
  */
 
-const CACHE_VERSION = 'v1.9.1';
+const CACHE_VERSION = 'v1.9.2';
 
 const CORE_CACHE    = `hastane-ar-core-${CACHE_VERSION}`;   // install'da yüklenen çekirdek
 const RUNTIME_CACHE = `hastane-ar-runtime-${CACHE_VERSION}`; // CSS/JS/CDN — SWR
@@ -32,7 +32,7 @@ const PRECACHE_URLS = [
     './',
     './index.html',
     './manifest.webmanifest',
-    './config.js?v=1.2.1',
+    './config.js?v=1.2.2',
 
     // Stiller
     './css/tokens.css?v=1.1.1',
@@ -75,6 +75,9 @@ const PRECACHE_URLS = [
     './js/map/ar-commands.js?v=1.2.0',
     './Assets/maps/zemin-kat.svg',
     './Assets/maps/noroloji-map-02.svg',
+    './Assets/maps/tuvalet-map-02.svg',
+    './Assets/maps/lab-map-02.svg',
+    './Assets/maps/danisma-map-02.svg',
 
     // Arayüz görselleri
     './Assets/logo.png',

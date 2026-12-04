@@ -152,18 +152,25 @@ const NAV_ROUTES = [
                 type: "ar",
                 instruction: "Koridorda dümdüz 13.5 metre ilerleyin ⬆️",
                 path: [{ pos: "0 0 0" }, { pos: "0 0 -13.5" }],
-                mapPath: [[989, 2816], [1060, 2544]]
+                mapPath: [[691, 1345], [760, 1084]]
             },
             {
                 type: "ar",
                 instruction: "Sola dönüp 5.25 metre ilerleyin ⬅️",
                 path: [{ pos: "0 0 0" }, { pos: "0 0 -5.25" }],
-                mapPath: [[1060, 2544], [864, 2540]]
+                mapPath: [[760, 1084], [571, 1080]]
             }
         ],
+        // Kendi tasarım planı: koordinatlar bu SVG'nin birimindedir
+        map: {
+            src:        "Assets/maps/tuvalet-map-02.svg",
+            width:      1715.09,
+            height:     1787.49,
+            background: "#B0C6AF"
+        },
         mapDest: {
             label: "Engelli Tuvaleti",
-            areas: [[[798, 2328], [784, 2352], [771, 2387], [758, 2439], [751, 2485], [791, 2487], [884, 2485], [883, 2465], [871, 2407], [860, 2371], [846, 2339], [839, 2328]]]
+            areas: [[[508, 876], [495, 899], [482, 933], [470, 983], [463, 1027], [501, 1029], [591, 1027], [590, 1008], [578, 952], [568, 918], [554, 887], [547, 876]]]
         }
     },
 
@@ -195,13 +202,13 @@ const NAV_ROUTES = [
                 type: "ar",
                 instruction: "Koridorda dümdüz 17.25 metre ilerleyin ⬆️",
                 path: [{ pos: "0 0 0" }, { pos: "0 0 -17.25" }],
-                mapPath: [[832, 2545], [1441, 2541]]
+                mapPath: [[549, 1294], [1134, 1290]]
             },
             {
                 type: "ar",
                 instruction: "Sola dönüp 22.5 metre ilerleyin ⬅️",
                 path: [{ pos: "0 0 0" }, { pos: "0 0 -22.5" }],
-                mapPath: [[1441, 2541], [1441, 1875], [1300, 1877]]
+                mapPath: [[1134, 1290], [1134, 650], [998, 652]]
             },
             {
                 type: "info",
@@ -213,7 +220,7 @@ const NAV_ROUTES = [
                     "Kapı açılınca asansörden çıkıp düz ilerleyin.",
                     "Hazır olduğunuzda aşağıdaki butonuna basın."
                 ],
-                mapPath: [[1300, 1877]]
+                mapPath: [[998, 652]]
             },
             {
                 type: "ar",
@@ -222,12 +229,19 @@ const NAV_ROUTES = [
                 mapNote: "−1. kattasınız. Bu katın haritası henüz yok; okları takip edin."
             }
         ],
+        // Kendi tasarım planı: koordinatlar bu SVG'nin birimindedir
+        map: {
+            src:        "Assets/maps/lab-map-02.svg",
+            width:      1707.52,
+            height:     2088.91,
+            background: "#B0C6AF"
+        },
         // −1. kat haritası olmadığından zemin katta varış noktası asansörlerdir
         mapDest: {
             label: "Asansör (−1. kat Laboratuvar)",
             areas: [
-                [[1259, 1920], [1253, 1921], [1190, 1979], [1191, 1985], [1224, 2021], [1231, 2020], [1294, 1962], [1294, 1958]],
-                [[1190, 1844], [1183, 1846], [1121, 1903], [1121, 1908], [1155, 1945], [1161, 1945], [1225, 1886], [1225, 1882]]
+                [[959, 693], [953, 694], [893, 750], [894, 756], [925, 790], [932, 789], [993, 734], [993, 730]],
+                [[893, 620], [886, 622], [826, 677], [826, 682], [859, 717], [865, 717], [926, 661], [926, 657]]
             ]
         }
     },
@@ -266,19 +280,26 @@ const NAV_ROUTES = [
                     "Zemin katta asansörden inip navigasyonu başlatın.",
                     "Hazır olduğunuzda aşağıdaki 'AR'yi Başlat' butonuna basın."
                 ],
-                mapPath: [[1268, 1883]]
+                mapPath: [[635, 667]]
             },
             {
                 type: "ar",
                 instruction: "Asansörden çıkıp düz 10 adım ilerleyin ⬆️",
                 path: [{ pos: "0 0 0" }, { pos: "0 0 -7.5" }],
                 // AR'daki tek düz adımla aynı: dönüş yok, Danışma yürüyüşün hemen solunda kalır
-                mapPath: [[1268, 1883], [1439, 1884]]
+                mapPath: [[635, 667], [799, 668]]
             }
         ],
+        // Kendi tasarım planı: koordinatlar bu SVG'nin birimindedir
+        map: {
+            src:        "Assets/maps/danisma-map-02.svg",
+            width:      1405.2,
+            height:     1475.11,
+            background: "#B0C6AF"
+        },
         mapDest: {
             label: "Danışma",
-            areas: [[[1308, 1688], [1570, 1688], [1557, 1660], [1544, 1642], [1527, 1625], [1512, 1614], [1491, 1603], [1474, 1597], [1447, 1592], [1422, 1592], [1398, 1596], [1373, 1605], [1355, 1615], [1338, 1628], [1322, 1645], [1308, 1666]]]
+            areas: [[[674, 480], [925, 480], [913, 453], [900, 436], [884, 420], [870, 409], [849, 399], [833, 393], [807, 388], [783, 388], [760, 392], [736, 400], [719, 410], [702, 423], [687, 439], [674, 459]]]
         }
     },
 
