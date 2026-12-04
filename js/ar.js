@@ -471,11 +471,12 @@ function _startTurnWait(dir, leg) {
     }
 
     _setActionMode('wait', { restartLock: true, label: 'Dönüş bekleniyor' });
-    _announce(`${formatLegText(leg.instruction)}. ${TURN_WAIT_SEC} saniye içinde yeni yönünüze dönün.`);
+    const waitSec = _turnWaitSec();
+    _announce(`${formatLegText(leg.instruction)}. ${waitSec} saniye içinde yeni yönünüze dönün.`);
     if (_dom.turnWait) _dom.turnWait.classList.add('visible');
     vibrate(200);
 
-    _startCountdown(_dom.turnCountdown, TURN_WAIT_SEC, () => {
+    _startCountdown(_dom.turnCountdown, waitSec, () => {
         if (_dom.turnWait) _dom.turnWait.classList.remove('visible');
         if (!AppState.arActive) return;
         _setActionMode('select', { restartLock: true });
@@ -488,6 +489,11 @@ function _startTurnWait(dir, leg) {
 function _cancelTurnWait() {
     _stopCountdown(_dom.turnCountdown);
     if (_dom.turnWait) _dom.turnWait.classList.remove('visible');
+}
+
+/** Dönüş bekleme süresi: Erişilebilirlik menüsündeki seçim (js/a11y.js), yoksa TURN_WAIT_SEC */
+function _turnWaitSec() {
+    return typeof a11yTurnWaitSec === 'function' ? a11yTurnWaitSec() : TURN_WAIT_SEC;
 }
 
 /** Bölüm talimatından dönüş yönü: 'left' | 'right' | null */
@@ -635,6 +641,7 @@ function _announce(message) {
     if (!el) return;
     el.textContent = '';
     setTimeout(() => { el.textContent = message; }, 60); // Aynı metin tekrar gelse de okunsun
+    if (typeof a11ySpeak === 'function') a11ySpeak(message);   // Erişilebilirlik > Sesli yönlendirme (js/a11y.js)
 }
 
 function _updateArrivedBtn() {

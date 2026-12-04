@@ -1,0 +1,189 @@
+/* ════════════════════════════════════════════════════
+   accessibility.css — Erişilebilirlik menüsü ve tercihleri
+   Tarsus Devlet Hastanesi AR Navigasyon Sistemi
+
+   Tercihler js/a11y.js tarafından <html> öğesine yazılır:
+     --fs                  yazı boyutu çarpanı (tokens.css)
+     data-contrast="high"  yüksek karşıtlık
+     data-touch="large"    daha büyük dokunma alanları
+     data-spacing="wide"   geniş harf / satır aralığı
+════════════════════════════════════════════════════ */
+
+/* ── Açma düğmeleri ── */
+.btn-a11y-toggle { margin-left: auto; margin-right: 8px; }
+.btn-a11y-toggle + .btn-settings-toggle { margin-left: 0; }
+
+/* Karşılama ekranında sağ üst köşede yüzer */
+.btn-a11y-welcome {
+    position: absolute;
+    top: calc(env(safe-area-inset-top, 0px) + 14px);
+    right: 16px;
+    z-index: 3;
+    margin: 0;
+}
+
+/* Erişilebilirlik düğmesi: mavi dolu daire + beyaz "evrensel erişim" figürü (ayarlar düğmesinden ayırt edilir) */
+.btn-a11y-toggle, .btn-a11y-welcome {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+    box-shadow: 0 2px 8px rgb(var(--primary-rgb) / .35);
+}
+.btn-a11y-toggle:active, .btn-a11y-welcome:active {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+    color: #FFFFFF;
+}
+.btn-a11y-toggle:focus-visible, .btn-a11y-welcome:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+.a11y-glyph { display: block; }
+
+/* ── Çekmece içi: bölümler ve anahtarlar ayarlar çekmecesinin sınıflarını kullanır ── */
+.a11y-lead {
+    font-size: calc(13px * var(--fs));
+    line-height: 1.5;
+    color: var(--muted);
+    margin: -8px 0 0;
+}
+
+/* ── Seçenek grubu (radyo düğmeleri gibi: yazı boyutu, dönüş süresi) ── */
+.a11y-seg {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 8px;
+}
+.a11y-seg-btn {
+    min-height: var(--touch-min);
+    padding: 6px 4px;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--border);
+    background: var(--card);
+    color: var(--ink);
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    transition: border-color .15s, background-color .15s;
+}
+.a11y-seg-btn small {
+    font-size: calc(11px * var(--fs));
+    font-weight: 600;
+    color: var(--muted);
+}
+.a11y-seg-btn[aria-checked="true"] {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    color: var(--primary);
+}
+.a11y-seg-btn[aria-checked="true"] small { color: var(--primary); }
+.a11y-seg-btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+/* "A" harfleri sabit boyutta: seçenekler yazı boyutunu kendileri örnekler */
+.a11y-seg-a1 { font-size: 15px; }
+.a11y-seg-a2 { font-size: 18px; }
+.a11y-seg-a3 { font-size: 22px; }
+.a11y-seg-a4 { font-size: 27px; }
+.a11y-seg-num { font-size: calc(20px * var(--fs)); }
+
+/* ── Yazı boyutu önizlemesi ── */
+.a11y-preview {
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    border: 1.5px dashed var(--border);
+    background: var(--card);
+    color: var(--ink);
+    font-size: calc(16px * var(--fs));
+    line-height: 1.45;
+}
+.a11y-preview b { display: block; margin-bottom: 2px; }
+
+.a11y-reset {
+    width: 100%;
+    min-height: var(--touch-min);
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--border);
+    background: var(--card);
+    color: var(--ink);
+    font-size: calc(15px * var(--fs));
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+.a11y-reset:active { background: var(--border); }
+.a11y-reset:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+
+/* Çekmece, büyük yazıda da ekrana sığıp kaydırılabilsin */
+#a11y-drawer { max-height: 92vh; }
+
+/* ════════════════════════════════════════════════════
+   BÜYÜK YAZI: birim adları kesilmesin, satıra sarılsın
+════════════════════════════════════════════════════ */
+:root:not([data-font="normal"]) .rc-name,
+:root:not([data-font="normal"]) .rc-desc,
+:root:not([data-font="normal"]) .detail-hero-name {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+}
+
+/* ════════════════════════════════════════════════════
+   YÜKSEK KARŞITLIK
+   Koyu metin, belirgin kenarlıklar, daha koyu marka renkleri (beyaz üstünde ≥ 9:1).
+════════════════════════════════════════════════════ */
+:root[data-contrast="high"] {
+    --ink:             #000000;
+    --muted:           #1F2937;
+    --border:          #4B5563;
+    --bg:              #FFFFFF;
+    --card:            #FFFFFF;
+    --primary:         #00366B;
+    --primary-dark:    #00244A;
+    --primary-light:   #DCE9F7;
+    --success:         #14532D;
+    --success-dark:    #0B3A1F;
+    --danger:          #8E1111;
+    --disabled-bg:     #D1D5DB;
+    --disabled-fg:     #111827;
+    --disabled-border: #374151;
+}
+:root[data-contrast="high"] .settings-section,
+:root[data-contrast="high"] .a11y-preview {
+    border-width: 2px;
+    border-color: var(--ink);
+}
+:root[data-contrast="high"] :focus-visible {
+    outline: 4px solid #000000 !important;
+    outline-offset: 3px !important;
+}
+:root[data-contrast="high"] .settings-switch { background: #374151; }
+
+/* ════════════════════════════════════════════════════
+   DAHA BÜYÜK DOKUNMA ALANLARI
+════════════════════════════════════════════════════ */
+:root[data-touch="large"] {
+    --touch-min: 80px;
+    --card-min:  104px;
+}
+:root[data-touch="large"] .btn-settings-toggle { width: 60px; height: 60px; }
+
+/* ════════════════════════════════════════════════════
+   GENİŞ HARF VE SATIR ARALIĞI (okumayı kolaylaştırır)
+════════════════════════════════════════════════════ */
+:root[data-spacing="wide"] body {
+    letter-spacing: .035em;
+    word-spacing: .14em;
+}
+:root[data-spacing="wide"] p,
+:root[data-spacing="wide"] li,
+:root[data-spacing="wide"] [class*="desc"],
+:root[data-spacing="wide"] [class*="detail"] {
+    line-height: 1.75;
+}
+
+/* .settings-drawer display:flex olduğundan hidden özelliğini ezer; kapalıyken tamamen gizle */
+#a11y-drawer[hidden] { display: none; }

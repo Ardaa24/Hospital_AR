@@ -42,8 +42,8 @@
     50% { transform: scale(1.1); }
     100% { transform: scale(1); }
 }
-.modal-title { font-size: 20px; font-weight: 800; margin-bottom: 12px; }
-.modal-text { font-size: 14px; color: var(--muted); line-height: 1.5; margin-bottom: 16px; }
+.modal-title { font-size: calc(20px * var(--fs)); font-weight: 800; margin-bottom: 12px; }
+.modal-text { font-size: calc(14px * var(--fs)); color: var(--muted); line-height: 1.5; margin-bottom: 16px; }
 .modal-features {
     text-align: left;
     margin-bottom: 24px;
@@ -55,7 +55,7 @@
     display: flex;
     align-items: flex-start;
     gap: 10px;
-    font-size: 13px;
+    font-size: calc(13px * var(--fs));
     color: var(--ink);
     line-height: 1.4;
 }

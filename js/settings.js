@@ -88,7 +88,8 @@ function initSettings() {
     _settingsBackdrop = document.getElementById('settings-backdrop');
     _settingsDrawer = document.getElementById('settings-drawer');
     const handle = document.getElementById('settings-handle');
-    const header = document.querySelector('.settings-header');
+    // Yalnızca bu çekmecenin başlığı: sayfada başka çekmeceler (erişilebilirlik) de .settings-header kullanır
+    const header = _settingsDrawer.querySelector('.settings-header');
 
     if (!btnToggle || !btnClose || !_settingsBackdrop || !_settingsDrawer) return;
 
