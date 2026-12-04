@@ -516,8 +516,8 @@
                     role="switch" aria-checked="true" aria-describedby="auto-finish-desc"
                     onclick="toggleAutoFinish()">
                 <span class="settings-switch-text">
-                    <span class="settings-switch-title">Otomatik bitiş</span>
-                    <span id="auto-finish-desc" class="settings-switch-desc">Son bölümde hedefe ulaşınca navigasyon kendiliğinden tamamlanır. Kapalıyken "Hedefe Vardım" düğmesine basarsınız.</span>
+                    <span class="settings-switch-title">Otomatik ilerleme</span>
+                    <span id="auto-finish-desc" class="settings-switch-desc">Son bölümde hedefe ulaşınca navigasyon kendiliğinden tamamlanır. Harita modunda ara bölümler de, sonraki adım sağa/sola dönüş içermiyorsa kendiliğinden geçilir. Kapalıyken "Sonraki Bölüm" ve "Hedefe Vardım" düğmelerine basarsınız.</span>
                 </span>
                 <span class="settings-switch" aria-hidden="true"><span class="settings-switch-knob"></span></span>
             </button>
@@ -647,14 +647,14 @@
      7. pwa.js          — Service Worker kaydı + yükleme kartı
 ════════════════════════════════════════════════════ -->
 <script src="js/router.js?v=2.3.0"></script>
-<script src="js/settings.js?v=2.3.0"></script>
+<script src="js/settings.js?v=2.3.1"></script>
 <script src="js/list.js?v=2.1.0"></script>
 <script src="js/detail.js?v=2.2.0"></script>
 <script src="js/ar.js?v=2.7.1"></script>
 <script src="js/sections.js?v=1.0.1"></script>
 <script src="js/pwa.js?v=1.1.0"></script>
 <!-- 8. map/main.js — Harita modu (ES modülü; AR'ı yalnızca okur, js/map/nav-source.js) -->
-<script type="module" src="js/map/main.js?v=1.2.0"></script>
+<script type="module" src="js/map/main.js?v=1.3.0"></script>
 
 <script>
 /* ── Uygulama Başlatma ── */

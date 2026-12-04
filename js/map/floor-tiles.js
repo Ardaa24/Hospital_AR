@@ -8,7 +8,7 @@
  * dönüştürülerek basılır (drawImage). Karolar ekran çözünürlüğünde üretildiği için keskindir.
  * Komşu karolar PAD kadar üst üste biner: dönüş sırasında birleşim çizgisi görünmez.
  */
-import { MAP_THEME as T } from './map-theme.js?v=1.2.0';
+import { MAP_THEME as T } from './map-theme.js?v=1.3.0';
 
 /** @typedef {import('./floor-plan.js').FloorLayer} FloorLayer */
 

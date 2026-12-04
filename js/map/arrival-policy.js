@@ -6,9 +6,11 @@
  * bitişe hiç girilemez. Harita modu bunun yerine YÜRÜNEN MESAFEYE (odometri) bakar:
  *
  *   1. Kilit açma   — bölümde kalan ≤ UNLOCK_REMAINING_M → "Sonraki Bölüm" / "Hedefe Vardım" açılır.
- *                     Ara bölümler HER ZAMAN kullanıcı onayıyla geçilir (önce dönmesi gerekir).
- *   2. Otomatik bitiş — yalnızca SON bölümde ve Ayarlar > Otomatik bitiş açıksa:
- *                     kalan ≤ FINISH_REMAINING_M, FINISH_HOLD_MS boyunca → navigasyon tamamlanır.
+ *   2. Otomatik ilerleme / bitiş — Ayarlar > Otomatik bitiş açıksa, kalan ≤ FINISH_REMAINING_M
+ *                     değeri FINISH_HOLD_MS boyunca sürünce bölüm kendiliğinden tamamlanır:
+ *                     son bölümde navigasyon biter, ara bölümde sonraki bölüme geçilir.
+ *                     İSTİSNA: sonraki bölüm sağa/sola dönüşle başlıyorsa kullanıcı önce dönmelidir;
+ *                     o bölüm yine "Sonraki Bölüm" düğmesiyle (dönüş beklemesiyle) geçilir.
  *   3. Yön öğrenme  — harita açıkken bölümde LEARN_AFTER_M yüründüğünde yürüyüş doğrultusu
  *                     çizili yoldan REALIGN_MIN_DEG'den fazla sapıyorsa yol bu doğrultuya çevrilir.
  *   4. Kameraya dönüş — harita kapanınca (buton ya da telefonu kaldırma) yol, kaldığı mesafeden
@@ -68,8 +70,9 @@ export class ArrivalPolicy {
         // 1. Kilit açma
         this._sendArrival(snap.remainingM <= UNLOCK_REMAINING_M);
 
-        // 2. Otomatik bitiş (son bölüm)
-        if (snap.isLastLeg && !this._finished && this._cmd.isAutoFinishOn()
+        // 2. Otomatik ilerleme (ara bölüm, dönüş yoksa) / bitiş (son bölüm)
+        const autoAdvance = snap.isLastLeg || snap.nextTurn === null;
+        if (autoAdvance && !this._finished && this._cmd.isAutoFinishOn()
             && snap.remainingM <= FINISH_REMAINING_M) {
             if (this._finishSince === null) this._finishSince = now;
             if (now - this._finishSince >= FINISH_HOLD_MS) {
