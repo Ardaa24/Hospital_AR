@@ -9,9 +9,9 @@
  *
  * Kamera: ekran = çapa + R(θ) · s · (p − merkez). Route-up: θ = −(rota yönü).
  */
-import { MAP_THEME as T } from './map-theme.js?v=1.4.0';
-import { splitAt } from './geometry.js?v=1.4.0';
-import { FloorTiles } from './floor-tiles.js?v=1.4.0';
+import { MAP_THEME as T } from './map-theme.js?v=1.5.0';
+import { splitAt } from './geometry.js?v=1.5.0';
+import { FloorTiles } from './floor-tiles.js?v=1.5.0';
 
 /** @typedef {import('./geometry.js').Point} Point */
 /** @typedef {import('./floor-plan.js').FloorLayer} FloorLayer */

@@ -5,7 +5,6 @@
  * (css/accessibility.css, tokens.css --fs) ve diğer betikler aynı kaynaktan okur:
  *   font      → --fs çarpanı (yazı boyutu)       normal | large | xlarge | xxlarge
  *   contrast  → data-contrast                     normal | high
- *   motion    → data-motion                       normal | reduce
  *   touch     → data-touch                        normal | large
  *   spacing   → data-spacing                      normal | wide
  *   voice     → sesli yönlendirme (speechSynthesis) off | on
@@ -23,7 +22,7 @@ const A11Y_KEY = 'ar_a11y';
 const A11Y_FONT_SCALE = { normal: 1, large: 1.15, xlarge: 1.3, xxlarge: 1.5 };
 
 const A11Y_DEFAULTS = Object.freeze({
-    font: 'normal', contrast: 'normal', motion: 'normal', touch: 'normal',
+    font: 'normal', contrast: 'normal', touch: 'normal',
     spacing: 'normal', voice: 'off', vibration: 'on', turnWait: 5
 });
 
@@ -31,7 +30,6 @@ const A11Y_DEFAULTS = Object.freeze({
 const A11Y_VALID = Object.freeze({
     font:      Object.keys(A11Y_FONT_SCALE),
     contrast:  ['normal', 'high'],
-    motion:    ['normal', 'reduce'],
     touch:     ['normal', 'large'],
     spacing:   ['normal', 'wide'],
     voice:     ['off', 'on'],
@@ -41,7 +39,7 @@ const A11Y_VALID = Object.freeze({
 
 /** Anahtar (switch) satırları: tercih → "açık" sayılan değer */
 const A11Y_SWITCH_ON = Object.freeze({
-    contrast: 'high', motion: 'reduce', touch: 'large', spacing: 'wide', voice: 'on', vibration: 'on'
+    contrast: 'high', touch: 'large', spacing: 'wide', voice: 'on', vibration: 'on'
 });
 
 let _a11y = _a11yLoad();
@@ -69,7 +67,6 @@ function _a11yApply() {
     root.style.setProperty('--fs', String(A11Y_FONT_SCALE[_a11y.font]));
     root.dataset.font     = _a11y.font;
     root.dataset.contrast = _a11y.contrast;
-    root.dataset.motion   = _a11y.motion;
     root.dataset.touch    = _a11y.touch;
     root.dataset.spacing  = _a11y.spacing;
 }
@@ -79,7 +76,6 @@ function _a11yApply() {
 ════════════════════════════════════════════════════ */
 function a11yVibrationEnabled() { return _a11y.vibration === 'on'; }
 function a11yTurnWaitSec()      { return _a11y.turnWait; }
-function a11yMotionReduced()    { return _a11y.motion === 'reduce'; }
 
 /** Duyuruyu sesli okur (tercih açıksa). Emoji ve ok simgeleri okunmaz. */
 function a11ySpeak(text) {

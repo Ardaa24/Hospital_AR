@@ -5,7 +5,6 @@
    Tercihler js/a11y.js tarafından <html> öğesine yazılır:
      --fs                  yazı boyutu çarpanı (tokens.css)
      data-contrast="high"  yüksek karşıtlık
-     data-motion="reduce"  hareketi azalt
      data-touch="large"    daha büyük dokunma alanları
      data-spacing="wide"   geniş harf / satır aralığı
 ════════════════════════════════════════════════════ */
@@ -184,18 +183,6 @@
 :root[data-spacing="wide"] [class*="desc"],
 :root[data-spacing="wide"] [class*="detail"] {
     line-height: 1.75;
-}
-
-/* ════════════════════════════════════════════════════
-   HAREKETİ AZALT (sistem ayarından bağımsız, uygulama içinden)
-════════════════════════════════════════════════════ */
-:root[data-motion="reduce"] *,
-:root[data-motion="reduce"] *::before,
-:root[data-motion="reduce"] *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-    scroll-behavior: auto !important;
 }
 
 /* .settings-drawer display:flex olduğundan hidden özelliğini ezer; kapalıyken tamamen gizle */
