@@ -86,8 +86,8 @@
     <link rel="stylesheet" href="css/routes.css?v=1.1.0">
     <link rel="stylesheet" href="css/detail.css?v=1.1.0">
     <link rel="stylesheet" href="css/modal.css?v=1.1.0">
-    <link rel="stylesheet" href="css/settings.css?v=1.1.0">
-    <link rel="stylesheet" href="css/accessibility.css?v=1.0.1">
+    <link rel="stylesheet" href="css/settings.css?v=1.1.1">
+    <link rel="stylesheet" href="css/accessibility.css?v=1.0.2">
     <link rel="stylesheet" href="css/ar.css?v=1.7.0">
     <link rel="stylesheet" href="css/sections.css?v=1.1.0">
     <link rel="stylesheet" href="css/map.css?v=1.2.0">
@@ -100,7 +100,7 @@
 <main id="s-welcome" class="screen active" role="main">
     <button type="button" class="btn-settings-toggle btn-a11y-welcome" data-a11y-open
             aria-label="Erişilebilirlik menüsünü aç">
-        <i data-lucide="accessibility" width="22" height="22"></i>
+        <svg class="a11y-glyph" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.6" r="1.7" fill="currentColor" stroke="none"/><path d="M5 8.6c4.6 1.2 9.4 1.2 14 0"/><path d="M12 9.4v5"/><path d="M12 14.4l-3.2 5.4"/><path d="M12 14.4l3.2 5.4"/></svg>
     </button>
     <div class="welcome-top">
         <div class="welcome-content">
@@ -152,7 +152,7 @@
             </div>
             <button type="button" class="btn-settings-toggle btn-a11y-toggle" data-a11y-open
                     aria-label="Erişilebilirlik menüsünü aç">
-                <i data-lucide="accessibility" width="20" height="20"></i>
+                <svg class="a11y-glyph" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.6" r="1.7" fill="currentColor" stroke="none"/><path d="M5 8.6c4.6 1.2 9.4 1.2 14 0"/><path d="M12 9.4v5"/><path d="M12 14.4l-3.2 5.4"/><path d="M12 14.4l3.2 5.4"/></svg>
             </button>
             <button id="btn-settings" class="btn-settings-toggle" aria-label="Ayarları Aç">
                 <i data-lucide="settings" width="20" height="20"></i>
@@ -683,6 +683,13 @@
             </button>
             <p class="settings-desc" style="font-size: calc(11px * var(--fs)); color: var(--muted); margin-top: 10px; line-height: 1.5; text-align: center;">Kamera erişim izinlerini ve geçici uygulama verilerini sıfırlar. AR kamerası açılmazsa veya donma yaşarsanız kullanabilirsiniz.</p>
         </div>
+
+        <!-- Geliştirici imzası -->
+        <p class="settings-credit">
+            Geliştirici:
+            <a href="https://www.linkedin.com/in/arda-can-s%C3%BCren-52605a314/" target="_blank" rel="noopener noreferrer"
+               aria-label="Arda Can Süren — LinkedIn profili (yeni sekmede açılır)">Arda Can Süren</a>
+        </p>
     </div>
 </div>
 

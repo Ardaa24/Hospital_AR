@@ -23,6 +23,21 @@
     margin: 0;
 }
 
+/* Erişilebilirlik düğmesi: mavi dolu daire + beyaz "evrensel erişim" figürü (ayarlar düğmesinden ayırt edilir) */
+.btn-a11y-toggle, .btn-a11y-welcome {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+    box-shadow: 0 2px 8px rgb(var(--primary-rgb) / .35);
+}
+.btn-a11y-toggle:active, .btn-a11y-welcome:active {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+    color: #FFFFFF;
+}
+.btn-a11y-toggle:focus-visible, .btn-a11y-welcome:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+.a11y-glyph { display: block; }
+
 /* ── Çekmece içi: bölümler ve anahtarlar ayarlar çekmecesinin sınıflarını kullanır ── */
 .a11y-lead {
     font-size: calc(13px * var(--fs));

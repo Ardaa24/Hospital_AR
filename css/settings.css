@@ -376,3 +376,23 @@
 @media (prefers-reduced-motion: reduce) {
     .settings-switch, .settings-switch-knob { transition: none; }
 }
+
+/* ── Geliştirici imzası (ayarlar çekmecesinin en altı) ── */
+.settings-credit {
+    margin: 4px 0 0;
+    padding: 12px 0 4px;
+    text-align: center;
+    font-size: calc(13px * var(--fs));
+    color: var(--muted);
+}
+.settings-credit a {
+    display: inline-block;
+    min-height: 44px;
+    line-height: 44px;
+    padding: 0 6px;
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.settings-credit a:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; border-radius: 6px; }

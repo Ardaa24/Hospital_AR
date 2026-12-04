@@ -12,7 +12,7 @@
  * activate aşamasında eski sürüme ait tüm önbellekler silinir.
  */
 
-const CACHE_VERSION = 'v1.10.0';
+const CACHE_VERSION = 'v1.10.1';
 
 const CORE_CACHE    = `hastane-ar-core-${CACHE_VERSION}`;   // install'da yüklenen çekirdek
 const RUNTIME_CACHE = `hastane-ar-runtime-${CACHE_VERSION}`; // CSS/JS/CDN — SWR
@@ -41,8 +41,8 @@ const PRECACHE_URLS = [
     './css/routes.css?v=1.1.0',
     './css/detail.css?v=1.1.0',
     './css/modal.css?v=1.1.0',
-    './css/settings.css?v=1.1.0',
-    './css/accessibility.css?v=1.0.1',
+    './css/settings.css?v=1.1.1',
+    './css/accessibility.css?v=1.0.2',
     './css/ar.css?v=1.7.0',
     './css/sections.css?v=1.1.0',
     './css/map.css?v=1.2.0',
