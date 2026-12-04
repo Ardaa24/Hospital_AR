@@ -70,8 +70,14 @@
     --touch-min:    64px;
     --card-min:     80px;
 
+    /* Yazı boyutu çarpanı (Erişilebilirlik menüsü: js/a11y.js bunu html'e yazar).
+       Tüm font-size değerleri calc(Npx * var(--fs)) biçimindedir.
+       AR/harita arayüzü sabit yüksekliklere sahip olduğu için çarpanı en çok 1,3'e kadar uygular. */
+    --fs:           1;
+    --fs-ar:        min(var(--fs), 1.3);
+
     /* AR alt paneli içerik yüksekliği (güvenli alan hariç); dönüş uyarısı bandı bunun üstüne dizilir */
-    --ar-panel-h:   140px;
+    --ar-panel-h:   calc(140px * var(--fs-ar));
 
     --shadow-sm:    0 1px 3px rgba(0,0,0,.06);
     --shadow-md:    0 4px 16px rgba(0,0,0,.08);

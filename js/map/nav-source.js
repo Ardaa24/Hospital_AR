@@ -18,6 +18,7 @@
  * @property {number}  legIdx
  * @property {any}     leg            Aktif bacak
  * @property {boolean} isLastLeg
+ * @property {'left'|'right'|null} nextTurn  Sonraki bölüm sağa/sola dönüşle başlıyor mu (AR'ın dönüş beklemesiyle aynı kural)
  * @property {boolean} arrowsDrawn    Bu bacağın yolu çizildi mi (hazırlık / dönüş beklemesinde false)
  * @property {number}  totalM         Bacak uzunluğu (m)
  * @property {number}  walkedM        Bacakta yürünen mesafe (odometri, m; 0…totalM)
@@ -65,6 +66,7 @@ export function readNavSnapshot() {
         arActive: !!(st && st.arActive),
         route, legIdx, leg,
         isLastLeg: legIdx === legs.length - 1,
+        nextTurn: legs[legIdx + 1] ? nextTurnOf(legs[legIdx + 1]) : null,
         arrowsDrawn,
         totalM,
         walkedM: 0,
@@ -78,6 +80,17 @@ export function readNavSnapshot() {
     // Yol çizilmeden önce ok kapsayıcısı hâlâ önceki bölüme hizalıdır: ölçülmez
     if (arrowsDrawn && totalM > 0) measureLeg(snap);
     return snap;
+}
+
+/**
+ * Bölümün dönüşle başlayıp başlamadığı: ar.js _getTurnDir ile aynı karar (tek kaynak).
+ * Fonksiyon yoksa güvenli tarafta kalıp 'left' sayılır → otomatik geçiş yapılmaz.
+ * @param {any} leg
+ * @returns {'left'|'right'|null}
+ */
+function nextTurnOf(leg) {
+    // eslint-disable-next-line no-undef
+    return typeof _getTurnDir === 'function' ? _getTurnDir(leg) : 'left';
 }
 
 /** Odometri + yönler. @param {NavSnapshot} snap */

@@ -46,6 +46,8 @@ function showToast(message) {
 
 /* ── Haptic Geri Bildirim ── */
 function vibrate(pattern) {
+    // Erişilebilirlik > Titreşim kapalıysa hiçbir yerde titreşim verilmez (js/a11y.js)
+    if (typeof a11yVibrationEnabled === 'function' && !a11yVibrationEnabled()) return;
     if ('vibrate' in navigator) {
         navigator.vibrate(pattern);
     }
