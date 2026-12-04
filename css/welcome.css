@@ -53,7 +53,7 @@
 }
 
 .welcome-title {
-    font-size: 28px;
+    font-size: calc(28px * var(--fs));
     font-weight: 800;
     color: var(--ink);
     line-height: 1.2;
@@ -62,7 +62,7 @@
 }
 
 .welcome-desc {
-    font-size: 16px;
+    font-size: calc(16px * var(--fs));
     color: var(--muted);
     line-height: 1.55;
     font-weight: 500;
@@ -75,7 +75,7 @@
     max-width: 320px; /* Enterprise genişlik kısıtı */
     margin-bottom: 16px;
     border-radius: 14px;
-    font-size: 16px;
+    font-size: calc(16px * var(--fs));
     font-weight: 600;
     background: var(--primary);
     color: #fff;
@@ -101,14 +101,14 @@
     color: #fff;
     border-radius: 22px;
     padding: 12px 20px;
-    font-size: 14px;
+    font-size: calc(14px * var(--fs));
     font-weight: 600;
     margin-bottom: 20px;
 }
 .welcome-location svg { flex-shrink: 0; }
 
 .welcome-disclaimer {
-    font-size: 12px;
+    font-size: calc(12px * var(--fs));
     color: var(--muted);
     line-height: 1.6;
     max-width: 300px;

@@ -49,7 +49,7 @@
     gap: 12px;
 }
 .sections-title {
-    font-size: 22px;
+    font-size: calc(22px * var(--fs));
     font-weight: 700;
     line-height: 1.25;
     color: var(--ink);
@@ -57,7 +57,7 @@
 .sections-title:focus { outline: none; }   /* Odak yalnızca ekran okuyucu içindir (tabindex=-1) */
 .sections-sub {
     margin-top: 4px;
-    font-size: 14px;
+    font-size: calc(14px * var(--fs));
     color: var(--muted);
 }
 .sections-close {
@@ -95,7 +95,7 @@
     border: 1.5px solid var(--border);
     border-radius: 12px;
     color: var(--ink);
-    font-size: 16px;
+    font-size: calc(16px * var(--fs));
     transition: background-color .12s;
 }
 .section-row:active { background: var(--bg); }
@@ -114,7 +114,7 @@
     border-radius: 8px;
     background: var(--primary);
     color: #fff;
-    font-size: 16px;
+    font-size: calc(16px * var(--fs));
     font-weight: 700;
     font-variant-numeric: tabular-nums;
 }
@@ -132,7 +132,7 @@
     line-height: 1.35;
 }
 .section-meta {
-    font-size: 14px;
+    font-size: calc(14px * var(--fs));
     color: var(--muted);
     font-variant-numeric: tabular-nums;
 }
@@ -141,7 +141,7 @@
     flex-shrink: 0;
     padding: 4px 10px;
     border-radius: 8px;
-    font-size: 14px;
+    font-size: calc(14px * var(--fs));
     font-weight: 700;
     white-space: nowrap;
 }
@@ -150,7 +150,7 @@
 
 /* ── Onay adımı ── */
 .sections-confirm-text {
-    font-size: 17px;
+    font-size: calc(17px * var(--fs));
     line-height: 1.55;
     color: var(--ink);
 }

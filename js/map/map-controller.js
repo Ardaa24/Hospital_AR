@@ -7,12 +7,12 @@
  * elle kaydırma ve "Ortala". Çizim MapView'de, AR okuma nav-source'ta, bölüm sonu /
  * bitiş / yeniden hizalama kuralları ArrivalPolicy'de, geometri geometry/route-track'te.
  */
-import { RouteTrack } from './route-track.js?v=1.3.0';
-import { MapView } from './map-view.js?v=1.3.0';
-import { TiltDetector } from './tilt-detector.js?v=1.3.0';
-import { loadFloorPlan } from './floor-plan.js?v=1.3.0';
-import { pointAlong, angleDelta } from './geometry.js?v=1.3.0';
-import { ArrivalPolicy } from './arrival-policy.js?v=1.3.0';
+import { RouteTrack } from './route-track.js?v=1.4.0';
+import { MapView } from './map-view.js?v=1.4.0';
+import { TiltDetector } from './tilt-detector.js?v=1.4.0';
+import { loadFloorPlan } from './floor-plan.js?v=1.4.0';
+import { pointAlong, angleDelta } from './geometry.js?v=1.4.0';
+import { ArrivalPolicy } from './arrival-policy.js?v=1.4.0';
 
 /** @typedef {import('./geometry.js').Point} Point */
 /** @typedef {import('./nav-source.js').NavSnapshot} NavSnapshot */
@@ -172,7 +172,9 @@ export class MapController {
         if (!target) return;
         this._view.setNote(target.note);
 
-        const instant = this._snapInstant || this._reduceMotion.matches;
+        // Sistem ayarı ya da Erişilebilirlik > Hareketi azalt: yumuşatma yok, doğrudan yerine otur
+        const instant = this._snapInstant || this._reduceMotion.matches
+            || document.documentElement.dataset.motion === 'reduce';
         this._along = instant ? target.along : ease(this._along, target.along, dt, ALONG_TAU_MS);
 
         const at = pointAlong(track.points, this._along);
