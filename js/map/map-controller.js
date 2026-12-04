@@ -7,12 +7,12 @@
  * elle kaydırma ve "Ortala". Çizim MapView'de, AR okuma nav-source'ta, bölüm sonu /
  * bitiş / yeniden hizalama kuralları ArrivalPolicy'de, geometri geometry/route-track'te.
  */
-import { RouteTrack } from './route-track.js?v=1.2.0';
-import { MapView } from './map-view.js?v=1.2.0';
-import { TiltDetector } from './tilt-detector.js?v=1.2.0';
-import { loadFloorPlan } from './floor-plan.js?v=1.2.0';
-import { pointAlong, angleDelta } from './geometry.js?v=1.2.0';
-import { ArrivalPolicy } from './arrival-policy.js?v=1.2.0';
+import { RouteTrack } from './route-track.js?v=1.5.0';
+import { MapView } from './map-view.js?v=1.5.0';
+import { TiltDetector } from './tilt-detector.js?v=1.5.0';
+import { loadFloorPlan } from './floor-plan.js?v=1.5.0';
+import { pointAlong, angleDelta } from './geometry.js?v=1.5.0';
+import { ArrivalPolicy } from './arrival-policy.js?v=1.5.0';
 
 /** @typedef {import('./geometry.js').Point} Point */
 /** @typedef {import('./nav-source.js').NavSnapshot} NavSnapshot */

@@ -8,6 +8,7 @@
    SETTINGS DRAWER (Bottom Sheet)
    ──────────────────────────────────────────────────── */
 .btn-settings-toggle {
+    flex-shrink: 0;
     margin-left: auto;
     width: 48px;
     height: 48px;
@@ -77,7 +78,7 @@
 }
 
 .settings-title {
-    font-size: 18px;
+    font-size: calc(18px * var(--fs));
     font-weight: 800;
     color: var(--ink);
     letter-spacing: -0.3px;
@@ -123,7 +124,7 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 10px;
+    font-size: calc(10px * var(--fs));
     font-weight: 800;
     color: var(--muted);
     text-transform: uppercase;
@@ -139,7 +140,7 @@
     color: var(--primary);
     border-radius: 6px;
     padding: 3px 8px;
-    font-size: 12px;
+    font-size: calc(12px * var(--fs));
     font-weight: 700;
 }
 
@@ -156,13 +157,13 @@
 }
 
 .settings-row-label {
-    font-size: 14px;
+    font-size: calc(14px * var(--fs));
     color: var(--muted);
     font-weight: 500;
 }
 
 .settings-row-value {
-    font-size: 14px;
+    font-size: calc(14px * var(--fs));
     color: var(--ink);
     font-weight: 600;
 }
@@ -177,7 +178,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 14px;
+    font-size: calc(14px * var(--fs));
     font-weight: 600;
     color: var(--ink);
 }
@@ -193,7 +194,7 @@
 }
 
 .perm-badge {
-    font-size: 11px;
+    font-size: calc(11px * var(--fs));
     font-weight: 700;
     padding: 4px 8px;
     border-radius: 6px;
@@ -217,7 +218,7 @@
 }
 
 .settings-btn-reset {
-    font-size: 12px;
+    font-size: calc(12px * var(--fs));
     font-weight: 700;
     color: var(--primary);
     background: var(--primary-light);
@@ -238,7 +239,7 @@
     width: 100%;
     min-height: 48px;
     border-radius: var(--radius-sm);
-    font-size: 14px;
+    font-size: calc(14px * var(--fs));
     font-weight: 700;
     display: flex;
     align-items: center;
@@ -258,7 +259,7 @@
 
 /* ── Ayarlar Bölüm Açıklaması ── */
 .settings-section-desc {
-    font-size: 12px;
+    font-size: calc(12px * var(--fs));
     color: var(--muted);
     line-height: 1.5;
     margin: 0;
@@ -312,13 +313,13 @@
 }
 
 .arrow-style-name {
-    font-size: 14px;
+    font-size: calc(14px * var(--fs));
     font-weight: 600;
     color: var(--ink);
 }
 
 .arrow-style-desc {
-    font-size: 11px;
+    font-size: calc(11px * var(--fs));
     color: var(--muted);
 }
 
@@ -348,8 +349,8 @@
     font: inherit;
 }
 .settings-switch-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.settings-switch-title { font-size: 15px; font-weight: 700; color: var(--ink); }
-.settings-switch-desc  { font-size: 13px; line-height: 1.45; color: var(--muted); }
+.settings-switch-title { font-size: calc(15px * var(--fs)); font-weight: 700; color: var(--ink); }
+.settings-switch-desc  { font-size: calc(13px * var(--fs)); line-height: 1.45; color: var(--muted); }
 
 .settings-switch {
     position: relative;
@@ -375,3 +376,23 @@
 @media (prefers-reduced-motion: reduce) {
     .settings-switch, .settings-switch-knob { transition: none; }
 }
+
+/* ── Geliştirici imzası (ayarlar çekmecesinin en altı) ── */
+.settings-credit {
+    margin: 4px 0 0;
+    padding: 12px 0 4px;
+    text-align: center;
+    font-size: calc(13px * var(--fs));
+    color: var(--muted);
+}
+.settings-credit a {
+    display: inline-block;
+    min-height: 44px;
+    line-height: 44px;
+    padding: 0 6px;
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.settings-credit a:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; border-radius: 6px; }

@@ -74,20 +74,23 @@
     </script>
 
     <!-- Uygulama Verisi -->
-    <script src="config.js?v=1.2.1"></script>
+    <script src="config.js?v=1.2.2"></script>
+    <!-- Erişilebilirlik tercihleri: ilk çizimden önce uygulanır (yazı boyutu, karşıtlık…) -->
+    <script src="js/a11y.js?v=1.0.2"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <!-- Stiller (ayrı katmanlar) -->
-    <link rel="stylesheet" href="css/tokens.css?v=1.1.1">
-    <link rel="stylesheet" href="css/base.css?v=1.6.0">
-    <link rel="stylesheet" href="css/welcome.css?v=1.0.0">
-    <link rel="stylesheet" href="css/routes.css?v=1.0.0">
-    <link rel="stylesheet" href="css/detail.css?v=1.0.0">
-    <link rel="stylesheet" href="css/modal.css?v=1.0.0">
-    <link rel="stylesheet" href="css/settings.css?v=1.0.0">
-    <link rel="stylesheet" href="css/ar.css?v=1.6.0">
-    <link rel="stylesheet" href="css/sections.css?v=1.0.0">
-    <link rel="stylesheet" href="css/map.css?v=1.1.0">
+    <link rel="stylesheet" href="css/tokens.css?v=1.2.0">
+    <link rel="stylesheet" href="css/base.css?v=1.7.0">
+    <link rel="stylesheet" href="css/welcome.css?v=1.1.0">
+    <link rel="stylesheet" href="css/routes.css?v=1.1.0">
+    <link rel="stylesheet" href="css/detail.css?v=1.1.0">
+    <link rel="stylesheet" href="css/modal.css?v=1.1.0">
+    <link rel="stylesheet" href="css/settings.css?v=1.1.1">
+    <link rel="stylesheet" href="css/accessibility.css?v=1.0.3">
+    <link rel="stylesheet" href="css/ar.css?v=1.7.0">
+    <link rel="stylesheet" href="css/sections.css?v=1.1.0">
+    <link rel="stylesheet" href="css/map.css?v=1.2.0">
 </head>
 <body>
 
@@ -95,6 +98,10 @@
      SCREEN 1 — KARŞILAMA
 ════════════════════════════════════════════════════ -->
 <main id="s-welcome" class="screen active" role="main">
+    <button type="button" class="btn-settings-toggle btn-a11y-welcome" data-a11y-open
+            aria-label="Erişilebilirlik menüsünü aç">
+        <svg class="a11y-glyph" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.6" r="1.7" fill="currentColor" stroke="none"/><path d="M5 8.6c4.6 1.2 9.4 1.2 14 0"/><path d="M12 9.4v5"/><path d="M12 14.4l-3.2 5.4"/><path d="M12 14.4l3.2 5.4"/></svg>
+    </button>
     <div class="welcome-top">
         <div class="welcome-content">
             <div class="welcome-logo">
@@ -143,6 +150,10 @@
                 <div class="list-header-title">Tarsus Devlet Hastanesi</div>
                 <div class="list-header-sub">AR Navigasyon Sistemi</div>
             </div>
+            <button type="button" class="btn-settings-toggle btn-a11y-toggle" data-a11y-open
+                    aria-label="Erişilebilirlik menüsünü aç">
+                <svg class="a11y-glyph" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.6" r="1.7" fill="currentColor" stroke="none"/><path d="M5 8.6c4.6 1.2 9.4 1.2 14 0"/><path d="M12 9.4v5"/><path d="M12 14.4l-3.2 5.4"/><path d="M12 14.4l3.2 5.4"/></svg>
+            </button>
             <button id="btn-settings" class="btn-settings-toggle" aria-label="Ayarları Aç">
                 <i data-lucide="settings" width="20" height="20"></i>
             </button>
@@ -430,6 +441,117 @@
     </div>
 </div>
 
+<!-- Erişilebilirlik Menüsü (Bottom Sheet) — tercihler js/a11y.js ile saklanır -->
+<div id="a11y-backdrop" class="settings-backdrop" style="display:none;"></div>
+<div id="a11y-drawer" class="settings-drawer" role="dialog" aria-modal="true" aria-labelledby="a11y-title" style="transform: translateY(100%);" hidden>
+    <div class="settings-handle" aria-hidden="true"></div>
+    <div class="settings-header">
+        <h3 id="a11y-title" class="settings-title">Erişilebilirlik</h3>
+        <button id="btn-a11y-close" class="btn-settings-close" type="button" aria-label="Erişilebilirlik menüsünü kapat">
+            <i data-lucide="x" width="20" height="20"></i>
+        </button>
+    </div>
+
+    <div class="settings-content">
+        <p class="a11y-lead">Uygulamayı size uygun hâle getirin. Seçimleriniz bu cihazda saklanır.</p>
+
+        <!-- Yazı ve okuma -->
+        <div class="settings-section">
+            <div class="settings-section-label">
+                <i data-lucide="type" width="14" height="14"></i>
+                Yazı ve Okuma
+            </div>
+            <div id="a11y-font-label" class="settings-switch-title">Yazı boyutu</div>
+            <div class="a11y-seg" role="radiogroup" aria-labelledby="a11y-font-label" data-a11y-group="font">
+                <button type="button" role="radio" class="a11y-seg-btn" data-value="normal"  aria-checked="true"><span class="a11y-seg-a1" aria-hidden="true">A</span><small>Normal</small></button>
+                <button type="button" role="radio" class="a11y-seg-btn" data-value="large"   aria-checked="false"><span class="a11y-seg-a2" aria-hidden="true">A</span><small>Büyük</small></button>
+                <button type="button" role="radio" class="a11y-seg-btn" data-value="xlarge"  aria-checked="false"><span class="a11y-seg-a3" aria-hidden="true">A</span><small>Çok büyük</small></button>
+                <button type="button" role="radio" class="a11y-seg-btn" data-value="xxlarge" aria-checked="false"><span class="a11y-seg-a4" aria-hidden="true">A</span><small>En büyük</small></button>
+            </div>
+            <div class="a11y-preview" aria-hidden="true">
+                <b>Örnek metin</b>
+                Nöroloji Polikliniği — Zemin Kat, Oda 112
+            </div>
+            <button type="button" class="settings-switch-row" role="switch" aria-checked="false"
+                    data-a11y-switch="spacing" aria-describedby="a11y-spacing-desc">
+                <span class="settings-switch-text">
+                    <span class="settings-switch-title">Geniş harf ve satır aralığı</span>
+                    <span id="a11y-spacing-desc" class="settings-switch-desc">Yazıyı daha seyrek dizer; okumayı kolaylaştırır.</span>
+                </span>
+                <span class="settings-switch" aria-hidden="true"><span class="settings-switch-knob"></span></span>
+            </button>
+        </div>
+
+        <!-- Görünüm -->
+        <div class="settings-section">
+            <div class="settings-section-label">
+                <i data-lucide="eye" width="14" height="14"></i>
+                Görünüm
+            </div>
+            <button type="button" class="settings-switch-row" role="switch" aria-checked="false"
+                    data-a11y-switch="contrast" aria-describedby="a11y-contrast-desc">
+                <span class="settings-switch-text">
+                    <span class="settings-switch-title">Yüksek karşıtlık</span>
+                    <span id="a11y-contrast-desc" class="settings-switch-desc">Daha koyu yazı ve belirgin kenarlıklar kullanır.</span>
+                </span>
+                <span class="settings-switch" aria-hidden="true"><span class="settings-switch-knob"></span></span>
+            </button>
+            <button type="button" class="settings-switch-row" role="switch" aria-checked="false"
+                    data-a11y-switch="touch" aria-describedby="a11y-touch-desc">
+                <span class="settings-switch-text">
+                    <span class="settings-switch-title">Daha büyük düğmeler</span>
+                    <span id="a11y-touch-desc" class="settings-switch-desc">Dokunma alanlarını büyütür; titreme veya hassas hareket güçlüğünde yardımcı olur.</span>
+                </span>
+                <span class="settings-switch" aria-hidden="true"><span class="settings-switch-knob"></span></span>
+            </button>
+        </div>
+
+        <!-- Ses ve titreşim -->
+        <div class="settings-section">
+            <div class="settings-section-label">
+                <i data-lucide="volume-2" width="14" height="14"></i>
+                Ses ve Titreşim
+            </div>
+            <button type="button" class="settings-switch-row" role="switch" aria-checked="false"
+                    data-a11y-switch="voice" aria-describedby="a11y-voice-desc">
+                <span class="settings-switch-text">
+                    <span class="settings-switch-title">Sesli yönlendirme</span>
+                    <span id="a11y-voice-desc" class="settings-switch-desc">Navigasyondaki yönergeleri (ör. "Sola dönün") sesli okur.</span>
+                </span>
+                <span class="settings-switch" aria-hidden="true"><span class="settings-switch-knob"></span></span>
+            </button>
+            <button type="button" class="settings-switch-row" role="switch" aria-checked="true"
+                    data-a11y-switch="vibration" aria-describedby="a11y-vibration-desc">
+                <span class="settings-switch-text">
+                    <span class="settings-switch-title">Titreşim</span>
+                    <span id="a11y-vibration-desc" class="settings-switch-desc">Dönüşlerde ve bölüm geçişlerinde telefon titrer.</span>
+                </span>
+                <span class="settings-switch" aria-hidden="true"><span class="settings-switch-knob"></span></span>
+            </button>
+        </div>
+
+        <!-- Navigasyon -->
+        <div class="settings-section">
+            <div class="settings-section-label">
+                <i data-lucide="navigation" width="14" height="14"></i>
+                Navigasyon
+            </div>
+            <div id="a11y-turn-label" class="settings-switch-title">Dönüş için bekleme süresi</div>
+            <p class="settings-section-desc" id="a11y-turn-desc">Sağa veya sola dönülecek yerde oklar çizilmeden önce size tanınan süre. Tekerlekli sandalye veya yürüme desteği kullanıyorsanız uzatın.</p>
+            <div class="a11y-seg" role="radiogroup" aria-labelledby="a11y-turn-label" aria-describedby="a11y-turn-desc" data-a11y-group="turnWait">
+                <button type="button" role="radio" class="a11y-seg-btn" data-value="5"  aria-checked="true"><span class="a11y-seg-num">5</span><small>saniye</small></button>
+                <button type="button" role="radio" class="a11y-seg-btn" data-value="10" aria-checked="false"><span class="a11y-seg-num">10</span><small>saniye</small></button>
+                <button type="button" role="radio" class="a11y-seg-btn" data-value="15" aria-checked="false"><span class="a11y-seg-num">15</span><small>saniye</small></button>
+            </div>
+        </div>
+
+        <button id="btn-a11y-reset" type="button" class="a11y-reset">
+            <i data-lucide="rotate-ccw" width="18" height="18" aria-hidden="true"></i>
+            Varsayılana döndür
+        </button>
+    </div>
+</div>
+
 <!-- Ayarlar Paneli (Bottom Sheet Drawer) -->
 <div id="settings-backdrop" class="settings-backdrop" style="display:none;"></div>
 <div id="settings-drawer" class="settings-drawer" role="dialog" aria-modal="true" aria-labelledby="settings-title" style="transform: translateY(100%);">
@@ -516,8 +638,8 @@
                     role="switch" aria-checked="true" aria-describedby="auto-finish-desc"
                     onclick="toggleAutoFinish()">
                 <span class="settings-switch-text">
-                    <span class="settings-switch-title">Otomatik bitiş</span>
-                    <span id="auto-finish-desc" class="settings-switch-desc">Son bölümde hedefe ulaşınca navigasyon kendiliğinden tamamlanır. Kapalıyken "Hedefe Vardım" düğmesine basarsınız.</span>
+                    <span class="settings-switch-title">Otomatik ilerleme</span>
+                    <span id="auto-finish-desc" class="settings-switch-desc">Son bölümde hedefe ulaşınca navigasyon kendiliğinden tamamlanır. Harita modunda ara bölümler de, sonraki adım sağa/sola dönüş içermiyorsa kendiliğinden geçilir. Kapalıyken "Sonraki Bölüm" ve "Hedefe Vardım" düğmelerine basarsınız.</span>
                 </span>
                 <span class="settings-switch" aria-hidden="true"><span class="settings-switch-knob"></span></span>
             </button>
@@ -551,8 +673,15 @@
                 <i data-lucide="trash-2" width="18" height="18"></i>
                 Oturum Verilerini Temizle
             </button>
-            <p class="settings-desc" style="font-size: 11px; color: var(--muted); margin-top: 10px; line-height: 1.5; text-align: center;">Kamera erişim izinlerini ve geçici uygulama verilerini sıfırlar. AR kamerası açılmazsa veya donma yaşarsanız kullanabilirsiniz.</p>
+            <p class="settings-desc" style="font-size: calc(11px * var(--fs)); color: var(--muted); margin-top: 10px; line-height: 1.5; text-align: center;">Kamera erişim izinlerini ve geçici uygulama verilerini sıfırlar. AR kamerası açılmazsa veya donma yaşarsanız kullanabilirsiniz.</p>
         </div>
+
+        <!-- Geliştirici imzası -->
+        <p class="settings-credit">
+            Geliştirici:
+            <a href="https://www.linkedin.com/in/arda-can-s%C3%BCren-52605a314/" target="_blank" rel="noopener noreferrer"
+               aria-label="Arda Can Süren — LinkedIn profili (yeni sekmede açılır)">Arda Can Süren</a>
+        </p>
     </div>
 </div>
 
@@ -646,15 +775,15 @@
      6. sections.js     — Bölüm Seç çekmecesi (ar.js'ten sonra yüklenir)
      7. pwa.js          — Service Worker kaydı + yükleme kartı
 ════════════════════════════════════════════════════ -->
-<script src="js/router.js?v=2.3.0"></script>
-<script src="js/settings.js?v=2.3.0"></script>
+<script src="js/router.js?v=2.4.0"></script>
+<script src="js/settings.js?v=2.3.2"></script>
 <script src="js/list.js?v=2.1.0"></script>
 <script src="js/detail.js?v=2.2.0"></script>
-<script src="js/ar.js?v=2.7.1"></script>
+<script src="js/ar.js?v=2.8.0"></script>
 <script src="js/sections.js?v=1.0.1"></script>
 <script src="js/pwa.js?v=1.1.0"></script>
 <!-- 8. map/main.js — Harita modu (ES modülü; AR'ı yalnızca okur, js/map/nav-source.js) -->
-<script type="module" src="js/map/main.js?v=1.2.0"></script>
+<script type="module" src="js/map/main.js?v=1.5.0"></script>
 
 <script>
 /* ── Uygulama Başlatma ── */

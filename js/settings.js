@@ -51,10 +51,11 @@ function _updateArrowStyleUI() {
 }
 
 /* ════════════════════════════════════════════════════
-   OTOMATİK BİTİŞ
-   Açık: son bölümde hedefe ulaşılınca navigasyon kendiliğinden tamamlanır
-   (AR'da ve harita modunda). Kapalı: kullanıcı "Hedefe Vardım" düğmesiyle bitirir.
-   Ara bölümler her zaman "Sonraki Bölüm" onayıyla geçilir (kullanıcı önce dönmeli).
+   OTOMATİK İLERLEME (anahtar adı geçmişten "auto finish")
+   Açık: son bölümde hedefe ulaşılınca navigasyon kendiliğinden tamamlanır (AR'da ve harita
+   modunda); harita modunda ara bölümler de, sonraki bölüm sağa/sola dönüşle başlamıyorsa
+   kendiliğinden geçilir. Dönüşlü bölümler "Sonraki Bölüm" onayıyla geçilir (kullanıcı önce dönmeli).
+   Kapalı: kullanıcı "Sonraki Bölüm" / "Hedefe Vardım" düğmesine basar.
 ════════════════════════════════════════════════════ */
 const AUTO_FINISH_KEY = 'ar_auto_finish';
 
@@ -67,7 +68,7 @@ function isAutoFinishEnabled() {
 function setAutoFinish(enabled) {
     try { localStorage.setItem(AUTO_FINISH_KEY, enabled ? 'on' : 'off'); } catch (e) { /* gizli mod */ }
     _updateAutoFinishUI();
-    showToast(enabled ? 'Otomatik bitiş açıldı' : 'Otomatik bitiş kapatıldı');
+    showToast(enabled ? 'Otomatik ilerleme açıldı' : 'Otomatik ilerleme kapatıldı');
 }
 
 function toggleAutoFinish() {
@@ -87,7 +88,8 @@ function initSettings() {
     _settingsBackdrop = document.getElementById('settings-backdrop');
     _settingsDrawer = document.getElementById('settings-drawer');
     const handle = document.getElementById('settings-handle');
-    const header = document.querySelector('.settings-header');
+    // Yalnızca bu çekmecenin başlığı: sayfada başka çekmeceler (erişilebilirlik) de .settings-header kullanır
+    const header = _settingsDrawer.querySelector('.settings-header');
 
     if (!btnToggle || !btnClose || !_settingsBackdrop || !_settingsDrawer) return;
 
