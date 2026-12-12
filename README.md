@@ -90,7 +90,7 @@ flowchart LR
     J --> B
 ```
 
-Rota verisi `config.js` içinde tanımlanan `NAV_ROUTES` dizisinden gelir. Her rota, sırayla işlenen `legs` (bacak/segment) listesinden oluşur:
+Rota verisi `hospital-data.js` içinde tanımlanan `NAV_ROUTES` dizisinden gelir. Her rota, sırayla işlenen `legs` (bacak/segment) listesinden oluşur:
 
 - **`"ar"`** — Kamera açılır, A-Frame sahnesine `path` koordinatlarına göre yön okları çizilir, kullanıcı segmenti tamamlayınca bir sonraki lege geçilir.
 - **`"info"`** — AR ile takip edilemeyen bir adım (ör. asansöre binme) için duraklama ekranı gösterilir; kullanıcı "Devam Et" dediğinde navigasyon kaldığı yerden sürer.
@@ -113,7 +113,7 @@ Rota verisi `config.js` içinde tanımlanan `NAV_ROUTES` dizisinden gelir. Her r
 ```
 Hastane AR MVP/
 ├── index.html              # Tüm ekranların (SPA) tek giriş noktası
-├── config.js                # Rota verisi, kategoriler, AR sabitleri
+├── hospital-data.js                # Rota verisi, kategoriler, AR sabitleri
 ├── manifest.webmanifest     # PWA manifest
 ├── sw.js                    # Service worker (önbellekleme / offline)
 ├── css/
@@ -159,7 +159,7 @@ Tarayıcıda `http://localhost:8080` adresini açın.
 
 ## ➕ Yeni Rota Ekleme
 
-Yeni bir birim eklemek için `config.js` içindeki `NAV_ROUTES` dizisine aşağıdaki şablonla bir obje eklemeniz yeterlidir:
+Yeni bir birim eklemek için `hospital-data.js` içindeki `NAV_ROUTES` dizisine aşağıdaki şablonla bir obje eklemeniz yeterlidir:
 
 ```js
 {

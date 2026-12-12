@@ -10,7 +10,7 @@
  *
  * Bağımlılıklar:
  *   - router.js  → AppState, showScreen, showToast, vibrate, formatLegText
- *   - config.js  → STEP_LENGTH_M
+ *   - hospital-data.js  → STEP_LENGTH_M
  *   - settings.js → getArrowStyle(), isAutoFinishEnabled()
  *   - js/map/*    → yalnızca "HARİTA KANCALARI" bloğundaki arSetMapArrival / arRealignLeg'i çağırır
  *   - sections.js → openSectionPicker(), closeSectionPicker()
@@ -982,7 +982,7 @@ function _placeLeadingArrow(path) {
 
 /**
  * Rota boyunca her spacingM metrede bir nokta için callback çağırır.
- * @param {Array}    path     - config.js rota noktaları
+ * @param {Array}    path     - hospital-data.js rota noktaları
  * @param {number}   spacing  - Noktalar arası mesafe (metre)
  * @param {Function} callback - (px, pz, angleDeg, index) => void
  */

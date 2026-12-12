@@ -6,7 +6,7 @@
  *   - Arama/filtre
  *   - Kart tıklama → openDetail() veya startAR() yönlendirmesi
  *
- * Bağımlılıklar: config.js (NAV_ROUTES, ROUTE_CATEGORIES), router.js
+ * Bağımlılıklar: hospital-data.js (NAV_ROUTES, ROUTE_CATEGORIES), router.js
  * Tarsus Devlet Hastanesi AR Navigasyon Sistemi
  */
 

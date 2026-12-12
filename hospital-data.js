@@ -1,5 +1,5 @@
 /**
- * config.js — Tarsus Devlet Hastanesi AR Navigasyon Sistemi
+ * hospital-data.js — Tarsus Devlet Hastanesi AR Navigasyon Sistemi
  *
  * isAvailable: true  → AR navigasyon aktif
  * isAvailable: false → Klinikte bilgi görüntülenir, AR henüz desteklenmiyor

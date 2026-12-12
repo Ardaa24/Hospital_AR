@@ -54,7 +54,7 @@ function vibrate(pattern) {
 }
 
 /* ── Bölüm (bacak) metni: ekranda ve ekran okuyucuda gösterilecek hali ──
-   config.js talimatları "4.5 metre ilerleyin ⬆️" biçiminde tutulur; emoji atılır,
+   hospital-data.js talimatları "4.5 metre ilerleyin ⬆️" biçiminde tutulur; emoji atılır,
    ondalık ayırıcı Türkçe olur ("4,5 metre ilerleyin"). */
 function formatLegText(text) {
     return (text || '')

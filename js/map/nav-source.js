@@ -14,7 +14,7 @@
 /**
  * @typedef {Object} NavSnapshot
  * @property {boolean} arActive       AR (XR) oturumu açık mı
- * @property {any}     route          Aktif rota (config.js öğesi) ya da null
+ * @property {any}     route          Aktif rota (hospital-data.js öğesi) ya da null
  * @property {number}  legIdx
  * @property {any}     leg            Aktif bacak
  * @property {boolean} isLastLeg

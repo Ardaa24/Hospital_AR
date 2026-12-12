@@ -3,7 +3,7 @@
  * main.js — Harita modülünün giriş noktası (index.html'den type="module" ile yüklenir).
  *
  * Bağımlılıkları burada birleştirir (composition root): DOM öğeleri, AR adaptörü ve
- * config.js'teki HOSPITAL_MAP. Modüller birbirini değil, buradan verilen arayüzleri tanır.
+ * hospital-data.js'teki HOSPITAL_MAP. Modüller birbirini değil, buradan verilen arayüzleri tanır.
  * Modül betikleri ertelenmiş çalışır: DOM ve klasik betikler (router/ar/config) hazırdır.
  */
 import { MapController } from './map-controller.js?v=1.5.0';
