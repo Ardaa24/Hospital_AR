@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Tarsus Devlet Hastanesi — AR Navigasyon",
-  "short_name": "AR Navigasyon",
+  "name": "HastaneAR",
+  "short_name": "HastaneAR",
   "description": "Tarsus Devlet Hastanesi artırılmış gerçeklik ile engelsiz yönlendirme sistemi",
   "lang": "tr",
   "dir": "ltr",
