@@ -10,31 +10,12 @@
 ════════════════════════════════════════════════════ */
 
 /* ── Açma düğmeleri ── */
-.btn-a11y-toggle { margin-left: auto; margin-right: 8px; }
+.btn-a11y-toggle { margin-left: auto; margin-right: 2px; }
 .btn-a11y-toggle + .btn-settings-toggle { margin-left: 0; }
 
-/* Karşılama ekranında sağ üst köşede yüzer */
-.btn-a11y-welcome {
-    position: absolute;
-    top: calc(env(safe-area-inset-top, 0px) + 14px);
-    right: 16px;
-    z-index: 3;
-    margin: 0;
-}
-
-/* Erişilebilirlik düğmesi: mavi dolu daire + beyaz "evrensel erişim" figürü (ayarlar düğmesinden ayırt edilir) */
-.btn-a11y-toggle, .btn-a11y-welcome {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: #FFFFFF;
-    box-shadow: 0 2px 8px rgb(var(--primary-rgb) / .35);
-}
-.btn-a11y-toggle:active, .btn-a11y-welcome:active {
-    background: var(--primary-dark);
-    border-color: var(--primary-dark);
-    color: #FFFFFF;
-}
-.btn-a11y-toggle:focus-visible, .btn-a11y-welcome:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+/* Erişilebilirlik düğmesi yalnızca rota listesi başlığında; görünümü ayarlar düğmesiyle aynıdır
+   (arka plan, kenarlık, boyut ve renk .btn-settings-toggle'dan gelir) */
+.btn-a11y-toggle:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
 .a11y-glyph { display: block; }
 
 /* ── Çekmece içi: bölümler ve anahtarlar ayarlar çekmecesinin sınıflarını kullanır ── */

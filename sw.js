@@ -12,7 +12,7 @@
  * activate aşamasında eski sürüme ait tüm önbellekler silinir.
  */
 
-const CACHE_VERSION = 'v1.10.2';
+const CACHE_VERSION = 'v1.12.0';
 
 const CORE_CACHE    = `hastane-ar-core-${CACHE_VERSION}`;   // install'da yüklenen çekirdek
 const RUNTIME_CACHE = `hastane-ar-runtime-${CACHE_VERSION}`; // CSS/JS/CDN — SWR
@@ -32,17 +32,17 @@ const PRECACHE_URLS = [
     './',
     './index.html',
     './manifest.webmanifest',
-    './config.js?v=1.2.2',
+    './hospital-data.js?v=1.2.2',
 
     // Stiller
     './css/tokens.css?v=1.2.0',
     './css/base.css?v=1.7.0',
-    './css/welcome.css?v=1.1.0',
+    './css/welcome.css?v=1.1.1',
     './css/routes.css?v=1.1.0',
     './css/detail.css?v=1.1.0',
     './css/modal.css?v=1.1.0',
     './css/settings.css?v=1.1.1',
-    './css/accessibility.css?v=1.0.3',
+    './css/accessibility.css?v=1.0.5',
     './css/ar.css?v=1.7.0',
     './css/sections.css?v=1.1.0',
     './css/map.css?v=1.2.0',
@@ -60,6 +60,10 @@ const PRECACHE_URLS = [
     './js/ar.js?v=2.8.0',
     './js/sections.js?v=1.0.1',
     './js/pwa.js?v=1.1.0',
+
+    // Yerel üçüncü taraf kitaplıklar (CDN'e bağımlılık yok)
+    './vendor/aframe-1.6.0.min.js',
+    './vendor/lucide.min.js',
 
     // Harita modu (ES modülleri). İç import'lar da aynı ?v etiketini taşır (aynı URL = tek modül örneği);
     // bir modül değişince js/map/*.js ve burada TÜM ?v etiketlerini birlikte artırın.

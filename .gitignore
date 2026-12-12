@@ -13,3 +13,8 @@ node_modules/
 Tanıtım/
 # Ham kat planı çizimleri (~4 MB/adet). Uygulama yalnızca Assets/maps/zemin-kat.svg kullanır.
 Assets/maps/*.png
+
+# Hosting paketi ve yerel araç ayarları (git'e girmez)
+dist/
+hastane-ar-hosting.zip
+.claude/

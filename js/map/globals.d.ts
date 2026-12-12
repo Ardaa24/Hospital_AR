@@ -1,6 +1,6 @@
 /**
  * globals.d.ts — Harita modülünün okuduğu klasik betik global'leri (yalnızca tip denetimi için).
- * Kaynaklar: router.js, ar.js, config.js. Tarayıcı bu dosyayı yüklemez.
+ * Kaynaklar: router.js, ar.js, hospital-data.js. Tarayıcı bu dosyayı yüklemez.
  */
 declare const AppState: {
     activeRoute: any;

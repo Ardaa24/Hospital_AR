@@ -2,7 +2,7 @@
 /**
  * route-track.js — Bir rotanın haritadaki izi (tek sorumluluk: rota verisi → harita konumu).
  *
- * config.js'teki her bacağın `mapPath` çizgilerini tek bir sürekli çizgide birleştirir ve
+ * hospital-data.js'teki her bacağın `mapPath` çizgilerini tek bir sürekli çizgide birleştirir ve
  * "şu bacakta, bacağın şu oranındayım" bilgisini haritadaki noktaya çevirir.
  * Kaynak haritalar şematik olduğu için eşleme metreyle değil, bacak içi oranla yapılır:
  * AR'da bacağın %40'ı yüründüyse nokta, o bacağın harita çizgisinin %40'ındadır.
@@ -31,7 +31,7 @@ const SAME_POINT_EPS = 1.5;   // Ardışık bacak uçları bu kadar yakınsa ayn
 
 export class RouteTrack {
     /**
-     * @param {any} route config.js NAV_ROUTES öğesi
+     * @param {any} route hospital-data.js NAV_ROUTES öğesi
      */
     constructor(route) {
         this.routeId = route.id;
