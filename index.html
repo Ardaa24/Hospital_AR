@@ -40,7 +40,7 @@
 
     <!-- A-Frame AR Motoru -->
     <!-- A-Frame AR Motoru v1.6.0 (ARKit/ARCore iyileştirmeleri, local-floor stabilitesi) -->
-    <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+    <script src="vendor/aframe-1.6.0.min.js"></script>
 
     <!-- AR/VR Buton Flaş Engelleyici — A-Frame DOM inject etmeden önce çalışır -->
     <script>
@@ -77,17 +77,17 @@
     <script src="config.js?v=1.2.2"></script>
     <!-- Erişilebilirlik tercihleri: ilk çizimden önce uygulanır (yazı boyutu, karşıtlık…) -->
     <script src="js/a11y.js?v=1.0.2"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="vendor/lucide.min.js"></script>
 
     <!-- Stiller (ayrı katmanlar) -->
     <link rel="stylesheet" href="css/tokens.css?v=1.2.0">
     <link rel="stylesheet" href="css/base.css?v=1.7.0">
-    <link rel="stylesheet" href="css/welcome.css?v=1.1.0">
+    <link rel="stylesheet" href="css/welcome.css?v=1.1.1">
     <link rel="stylesheet" href="css/routes.css?v=1.1.0">
     <link rel="stylesheet" href="css/detail.css?v=1.1.0">
     <link rel="stylesheet" href="css/modal.css?v=1.1.0">
     <link rel="stylesheet" href="css/settings.css?v=1.1.1">
-    <link rel="stylesheet" href="css/accessibility.css?v=1.0.3">
+    <link rel="stylesheet" href="css/accessibility.css?v=1.0.5">
     <link rel="stylesheet" href="css/ar.css?v=1.7.0">
     <link rel="stylesheet" href="css/sections.css?v=1.1.0">
     <link rel="stylesheet" href="css/map.css?v=1.2.0">
@@ -98,10 +98,6 @@
      SCREEN 1 — KARŞILAMA
 ════════════════════════════════════════════════════ -->
 <main id="s-welcome" class="screen active" role="main">
-    <button type="button" class="btn-settings-toggle btn-a11y-welcome" data-a11y-open
-            aria-label="Erişilebilirlik menüsünü aç">
-        <svg class="a11y-glyph" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.6" r="1.7" fill="currentColor" stroke="none"/><path d="M5 8.6c4.6 1.2 9.4 1.2 14 0"/><path d="M12 9.4v5"/><path d="M12 14.4l-3.2 5.4"/><path d="M12 14.4l3.2 5.4"/></svg>
-    </button>
     <div class="welcome-top">
         <div class="welcome-content">
             <div class="welcome-logo">
@@ -152,7 +148,7 @@
             </div>
             <button type="button" class="btn-settings-toggle btn-a11y-toggle" data-a11y-open
                     aria-label="Erişilebilirlik menüsünü aç">
-                <svg class="a11y-glyph" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.6" r="1.7" fill="currentColor" stroke="none"/><path d="M5 8.6c4.6 1.2 9.4 1.2 14 0"/><path d="M12 9.4v5"/><path d="M12 14.4l-3.2 5.4"/><path d="M12 14.4l3.2 5.4"/></svg>
+                <svg class="a11y-glyph" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.6" r="1.7" fill="currentColor" stroke="none"/><path d="M5 8.6c4.6 1.2 9.4 1.2 14 0"/><path d="M12 9.4v5"/><path d="M12 14.4l-3.2 5.4"/><path d="M12 14.4l3.2 5.4"/></svg>
             </button>
             <button id="btn-settings" class="btn-settings-toggle" aria-label="Ayarları Aç">
                 <i data-lucide="settings" width="20" height="20"></i>
@@ -754,7 +750,7 @@
             </li>
             <li>
                 <i data-lucide="footprints" width="18" height="18"></i>
-                <span>Lütfen kamerayı açtıktan sonra etrafınıza dikkat ederek yürüyün.</span>
+                <span>Lütfen kamerayı açtıktan sonra etrafınıza dikkat ederek hareket ediniz.</span>
             </li>
         </ul>
 

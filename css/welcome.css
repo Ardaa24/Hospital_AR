@@ -97,10 +97,10 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: #1C1C1E;
-    color: #fff;
-    border-radius: 22px;
-    padding: 12px 20px;
+    /* Düz metin: arka plan yok, düğme gibi algılanmasın */
+    background: none;
+    color: #000;
+    padding: 0;
     font-size: calc(14px * var(--fs));
     font-weight: 600;
     margin-bottom: 20px;
